@@ -1,9 +1,10 @@
 {
   "name": "AI Crypto Trading Pro",
   "short_name": "Crypto Pro",
-  "start_url": "./",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#080e19",
   "theme_color": "#0b1220",
-  "description": "Bitget BTC/ETH 永續合約行情與技術分析工具"
+  "description": "Bitget USDT 永續合約行情分析與多幣種掃描工具",
+  "icons": []
 }

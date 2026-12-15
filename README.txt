@@ -1,28 +1,35 @@
-# AI Crypto Trading Pro — iPhone PWA 原型
+AI Crypto Trading Pro — GitHub Pages 第一版
+================================================
 
-## 這是什麼
-這是一個可在 iPhone Safari 使用、部署到 HTTPS 網址後可加入主畫面的 PWA 網頁 APP。無需 Mac、Xcode 或 App Store。
+檔案
+- index.html：APP 主程式
+- manifest.webmanifest：iPhone 主畫面安裝資訊
+- sw.js：同源靜態檔案快取
+- README.txt：本說明
 
-## 目前功能
-- Bitget 公開 API 讀取 BTCUSDT / ETHUSDT USDT 永續合約行情
-- 15m / 30m / 1h K 線資料
-- EMA20/EMA50 趨勢、RSI、MACD、成交量、ATR 規則評分
-- 參考進場、ATR 停損與風險報酬比停利價
-- 本機訊號紀錄與風險設定
-- 60 秒更新
+功能
+- BTCUSDT、ETHUSDT 個別行情與 15m / 30m / 1H 分析
+- Bitget USDT 永續合約全市場 ticker 初篩
+- 依 24 小時 USDT 成交額篩選前 25 個高流動性候選，再抓取三週期 K 線分析
+- 顯示最高評分的最多 5 個 LONG / SHORT 訊號（70 分門檻）
+- ATR × 1.5 停損距離、TP1 = 1R、TP2 依風險報酬比
+- WAIT 時仍計算做多及做空兩套假設性停損與停利參考價
+- 本機訊號紀錄與 CSV 匯出
+- 每 60 秒更新 BTC/ETH；每 5 分鐘重新掃描候選幣
 
-## 重要限制
-- 這是早期原型，尚未完成策略回測、正式訊號驗證或交易績效統計。
-- 訊號評分不是勝率，也不代表獲利機率。
-- 使用最新 K 線，可能包含未收盤 K 線；不要直接以此下單。
-- 沒有自動下單、背景監控或推播通知。
-- 僅使用 Bitget 公開行情端點，不需要 API Key。
-- 必須部署在 HTTPS 網站，才能可靠地以 PWA 方式加入 iPhone 主畫面。
+重要限制
+1. 本版只掃描全市場 ticker，再分析成交額前 25 名且成交額至少 5,000,000 USDT 的候選幣；並非對每一個合約都抓取三套 K 線。這樣可降低 iPhone 瀏覽器 API 請求量。
+2. 訊號分數是規則符合程度，不是勝率或獲利機率。策略尚未完成歷史回測。
+3. 使用公開 API，不需要 Bitget API Key；不會自動下單。
+4. 瀏覽器頁面關閉後不會持續掃描；沒有背景推播。
+5. 訊號紀錄存在目前瀏覽器 localStorage，清除網站資料或更換設備可能遺失。
+6. 建議透過 GitHub Pages HTTPS 網站使用，不要只用 iPhone「檔案」App 直接開啟 HTML，否則部分瀏覽器功能可能受限。
 
-## 部署方式（可用 iPhone 操作）
-1. 將本 ZIP 解壓縮。
-2. 將資料夾內所有檔案上傳到支援 HTTPS 靜態網站的主機（例如 GitHub Pages）。
-3. 開啟網站 HTTPS 網址，在 iPhone Safari 點「分享」>「加入主畫面」。
-4. 從主畫面圖示啟動。
+部署
+1. 將四個檔案放在 GitHub 專案根目錄。
+2. 確認 GitHub Pages 指向正確分支及根目錄。
+3. 等待部署完成後，用 Safari 開啟 GitHub Pages 網址。
+4. Safari 分享按鈕 → 加入主畫面。
 
-如果只把 index.html 存在手機「檔案」中直接開啟，仍可當一般網頁測試，但 PWA 安裝、快取等功能不保證正常。
+資料來源：Bitget 公開市場 API 文件
+https://www.bitget.com/docs/catalog/classic-contract-market/classic-contract-market
